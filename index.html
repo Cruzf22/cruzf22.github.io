@@ -124,6 +124,8 @@ section{border-top:1px solid var(--line)}
 .skill .mono{color:var(--signal)}
 .skill p{font-weight:600;font-stretch:105%;font-size:18px;line-height:1.35;letter-spacing:-.01em}
 
+.skill.wide{grid-column:1/-1;border-right:none!important}
+
 /* CONTACT */
 .contact{padding:56px var(--gut) 40px;display:grid;gap:32px}
 .contact h2{font-weight:900;font-stretch:125%;font-size:clamp(40px,11vw,140px);line-height:.9;letter-spacing:-.045em;text-wrap:balance}
@@ -181,7 +183,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
   .job h3{font-size:24px}
   .skills{grid-template-columns:repeat(4,minmax(0,1fr))}
   .skill{border-right:1px solid var(--line)}
-  .skill:last-child{border-right:none}
+  .skill:nth-child(4),.skill:last-child{border-right:none}
   .contact{padding:110px var(--gut) 40px;gap:40px}
 }
 
@@ -308,7 +310,7 @@ nav .brand .full{display:none}
     </article>
     <article class="job">
       <div class="when">2020 — 2023</div>
-      <div><h3>Diseñador Web y Marketing</h3><p>Terragene · Uovo · Protergium · Alvear</p></div>
+      <div><h3>Diseñador Web y Marketing</h3><p>Terragene · Uovo · Protergium — Alvear</p></div>
       <ul>
         <li>Diseño UX/UI y desarrollo de aplicaciones web en WordPress y HTML/CSS.</li>
         <li>Diseño de interfaces para aplicaciones móviles.</li>
@@ -345,6 +347,7 @@ nav .brand .full{display:none}
     <div class="skill"><span class="mono">02 — Frontend</span><p>HTML5, CSS3, desarrollo a medida</p></div>
     <div class="skill"><span class="mono">03 — CMS y E-commerce</span><p>WordPress, WooCommerce, Tiendanube, PrestaShop, Mercado Libre</p></div>
     <div class="skill"><span class="mono">04 — Marketing</span><p>Google Ads, Google Analytics, campañas de performance</p></div>
+    <div class="skill wide"><span class="mono">05 — Soporte e infraestructura</span><p>Soporte a usuarios, Windows, nociones de Linux, redes (IP, DHCP, routers, Wi-Fi), DNS, hosting, SSL y correo</p></div>
   </div>
 </section>
 
@@ -382,7 +385,7 @@ const EN={
 "Diseño y desarrollo sitios web que conectan marcas con personas. Uno la mirada de UX/UI con la estrategia de performance: interfaces claras, construidas en WordPress, Tiendanube y HTML/CSS, y pensadas para medir resultados.":"I design and build websites that connect brands with people. I combine a UX/UI mindset with performance strategy: clear interfaces, built on WordPress, Tiendanube and HTML/CSS, and designed to deliver measurable results.",
 "Ver trabajos":"View work","Descargar CV":"Download CV",
 "Sitios publicados":"Sites launched","Años en digital":"Years in digital","Agencias aliadas":"Partner agencies",
-"Trabajos":"Work","Todos":"All","Diseño":"Design","Desarrollo":"Development","Mantenimiento":"Maintenance","Cliente directo":"Direct client","Identidad de marca":"Brand identity",
+"Trabajos":"Work","Todos":"All","Diseño":"Design","Desarrollo":"Development","Mantenimiento":"Maintenance","Cliente directo":"Direct client","Identidad de marca":"Brand identity","En proyecto":"In the works","Próximamente":"Coming soon",
 "2016 — Hoy":"2016 — Present","Actualidad":"Present",
 "Diseñador Web y Marketing":"Web & Marketing Designer",
 "Diseño UX/UI y desarrollo de sitios y landing pages en WordPress y HTML/CSS.":"UX/UI design and development of websites and landing pages in WordPress and HTML/CSS.",
@@ -410,6 +413,8 @@ const EN={
 "Gestión de puntos de venta en Mercado Libre, Garbarino y Linio.":"Management of marketplace stores on Mercado Libre, Garbarino and Linio.",
 "Herramientas":"Tools","Stack de trabajo":"Work stack",
 "01 — Diseño UX/UI":"01 — UX/UI Design","03 — CMS y E-commerce":"03 — CMS & E-commerce",
+"05 — Soporte e infraestructura":"05 — Support & infrastructure",
+"Soporte a usuarios, Windows, nociones de Linux, redes (IP, DHCP, routers, Wi-Fi), DNS, hosting, SSL y correo":"User support, Windows, basic Linux, networking (IP, DHCP, routers, Wi-Fi), DNS, hosting, SSL and email",
 "HTML5, CSS3, desarrollo a medida":"HTML5, CSS3, custom development",
 "Google Ads, Google Analytics, campañas de performance":"Google Ads, Google Analytics, performance campaigns",
 "Hagamos algo":"Let's build something","que funcione.":"that works.",
@@ -435,6 +440,7 @@ function applyLang(l){
 }
 
 const projects = [
+  ["hidral.com.ar","https://www.hidral.com.ar/",["En proyecto"],"Próximamente"],
   ["farmaciameba.com.ar","https://farmaciameba.com.ar/",["Diseño","Desarrollo"],"Cliente directo"],
   ["moraibarra.com","https://moraibarra.com/",["Diseño","Desarrollo"],"Cliente directo"],
   ["oleohidraulicanino.com","https://oleohidraulicanino.com/",["Diseño","Desarrollo"],"Cliente directo"],
@@ -450,6 +456,8 @@ const projects = [
   ["voleyrosario.org.ar","https://voleyrosario.org.ar/",["Desarrollo"],"Akira Web & Marketing"],
   ["ink-cover.com","https://www.ink-cover.com/",["Identidad de marca"],"Cliente directo"]
 ];
+/* los "En proyecto" se listan pero no cuentan como sitios publicados */
+const published = projects.filter(p=>!p[2].includes("En proyecto"));
 
 const list = document.getElementById("index");
 const arrow = '<span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12 12 4M5 4h7v7"/></svg></span>';
@@ -462,7 +470,7 @@ list.innerHTML = projects.map(([d,u,r,f],i)=>{
     <span class="roles">${r.map(x=>`<span class="chip">${x}</span>`).join("")}</span>
     <span class="for">${f}</span>${arrow}</a></li>`;
 }).join("");
-document.getElementById("statSites").textContent = projects.length;
+document.getElementById("statSites").textContent = published.length;
 
 /* filtros */
 const btns = document.querySelectorAll(".filters button");
@@ -479,15 +487,15 @@ btns.forEach(b=>{
 const typed=document.getElementById("typed"), typedRole=document.getElementById("typedRole");
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(!reduce){
-  let i=projects.findIndex(p=>p[0]==="neuralsoft.com");
+  let i=published.findIndex(p=>p[0]==="neuralsoft.com");
   const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   (async function loop(){
     await sleep(2200);
     while(true){
       let s=typed.textContent;
       while(s.length){s=s.slice(0,-1);typed.textContent=s;await sleep(28);}
-      i=(i+1)%projects.length;
-      const [d,,r]=projects[i];
+      i=(i+1)%published.length;
+      const [d,,r]=published[i];
       typedRole.textContent=r.map(t).join(" + ");
       for(const ch of d){typed.textContent+=ch;await sleep(55+Math.random()*50);}
       await sleep(2000);
